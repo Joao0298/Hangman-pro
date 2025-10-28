@@ -3,6 +3,7 @@
 **Hangman Pro** é um jogo da forca interativo e multiplayer para Discord, com botões, dicas, placares e persistência de dados.  
 Desenvolvido em **Node.js + Express** com suporte a **interações do Discord via Webhook**.
 
+
 ## Quickstart
 
 1. Copy `.env.example` to `.env` and fill your Discord APP_ID, PUBLIC_KEY and BOT_TOKEN.

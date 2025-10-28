@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  hangman:
+    build: .
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - APP_ID=${APP_ID}
+      - PUBLIC_KEY=${PUBLIC_KEY}
+      - BOT_TOKEN=${BOT_TOKEN}
+    volumes:
+      - ./db:/usr/src/app/db

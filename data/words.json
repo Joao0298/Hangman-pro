@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "totalWords": 1500,
+    "lastUpdated": "2024-01-01",
+    "categories": 35
+  },
+  "wordStats": {
+    "averageLength": 7.2,
+    "longestWord": "internationalization",
+    "shortestWord": "a"
+  }
+}

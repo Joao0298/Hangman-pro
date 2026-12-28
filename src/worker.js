@@ -74,7 +74,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/health" && request.method === "GET") {
-      return json({ status: "ok", service: "hangman-pro", runtime: "cloudflare-workers" });
+      const publicKey = typeof env.PUBLIC_KEY === "string" ? env.PUBLIC_KEY : "";
+      return json({
+        status: "ok",
+        service: "hangman-pro",
+        runtime: "cloudflare-workers",
+        publicKeyConfigured: publicKey.length > 0,
+        publicKeyLength: publicKey.length,
+        publicKeyIsHex: /^[0-9a-f]{64}$/i.test(publicKey),
+      });
     }
     if (url.pathname === "/interactions") return handleInteractions(request, env);
     return new Response("Not Found", { status: 404 });

@@ -18,25 +18,15 @@
 Requisitos: Node.js 18 ou superior.
 
 ```bash
-git clone https://github.com/Joao0298/Hangman-pro.git
-cd Hangman-pro
-npm install
-cp .env.example .env
+git clone https://github.com/Joao0298/Hangman-pro.git && cd Hangman-pro && npm install && cp .env.example .env
 ```
 
-Preencha o `.env` localmente, sem commitar valores:
-
-```env
-APP_ID=
-PUBLIC_KEY=
-BOT_TOKEN=
-```
+Preencha o `.env` localmente, sem commitar valores, com as variáveis `APP_ID`, `PUBLIC_KEY` e `BOT_TOKEN` (veja `.env.example`).
 
 Registre os slash commands e inicie o servidor:
 
 ```bash
-npm run register
-npm start
+npm run register && npm start
 ```
 
 Configure no Discord Developer Portal a **Interactions Endpoint URL** como `https://SEU-DOMINIO/interactions`. Para desenvolvimento local, exponha a porta do servidor com ngrok e use a URL HTTPS gerada seguida de `/interactions`.
@@ -46,17 +36,14 @@ Guia detalhado e verificado: [docs/discord-setup.md](docs/discord-setup.md).
 ## Docker
 
 ```bash
-docker build -t hangman-pro .
-docker-compose up -d
+docker build -t hangman-pro . && docker-compose up -d
 ```
 
 ## Comandos e testes
 
-```bash
-npm start        # inicia o servidor de interações
-npm run register # registra os slash commands
-npm test         # executa a suíte de testes
-```
+- `npm start` — inicia o servidor de interações
+- `npm run register` — registra os slash commands
+- `npm test` — executa a suíte de testes
 
 ## Deploy
 

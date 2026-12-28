@@ -5,16 +5,17 @@ class HangmanGame {
     this.attempts = 0;
     this.guessed = new Set();
     this.status = 'playing';
+    this.outcome = null;
   }
   processGuess(playerId, letter) {
-    if (this.status !== 'playing') return { success: false, error: 'Game finished' };
+    if (this.status !== 'playing') return { success: false, error: 'Game finished', won: this.outcome === 'won', lost: this.outcome === 'lost' };
     letter = letter.toLowerCase();
-    if (this.guessed.has(letter)) return { success: false, error: 'Already guessed' };
+    if (this.guessed.has(letter)) return { success: false, error: 'Already guessed', won: false, lost: false };
     this.guessed.add(letter);
     if (!this.word.includes(letter)) this.attempts++;
     const won = this.word.split('').every(ch => ch === ' ' || this.guessed.has(ch));
-    const lost = this.attempts >= this.maxAttempts;
-    if (won || lost) this.status = 'finished';
+    const lost = !won && this.attempts >= this.maxAttempts;
+    if (won || lost) { this.status = 'finished'; this.outcome = won ? 'won' : 'lost'; }
     return { success: true, won, lost, message: won ? 'You won!' : lost ? 'You lost' : 'Guess recorded' };
   }
   getGameState() {
@@ -29,6 +30,7 @@ class HangmanGame {
   }
   surrender(playerId) {
     this.status = 'finished';
+    this.outcome = 'lost';
   }
 }
 

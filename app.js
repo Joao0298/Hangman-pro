@@ -6,7 +6,9 @@ const { GameManager } = require('./game-engine');
 const { DiscordRequest, setToArray, arrayToSet } = require('./utils');
 
 const app = express();
-const PORT = process.env.PORT || 3000; app.disable('x-powered-by'); app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'hangman-pro' }));
+const PORT = process.env.PORT || 3000;
+app.disable('x-powered-by');
+app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'hangman-pro' }));
 
 // Interactions route must use raw body for signature verification
 app.post('/interactions', express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
@@ -53,8 +55,13 @@ app.post('/interactions', express.raw({ type: '*/*', limit: '1mb' }), async (req
 });
 
 // other routes
-app.use(bodyParser.json());
+app.use(express.json());
 
-app.listen(PORT, () => {
-  console.log(`Hangman Pro Server running on port ${PORT}`);
-});
+// Vercel imports this module as a serverless function; listen only when run directly.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Hangman Pro Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;

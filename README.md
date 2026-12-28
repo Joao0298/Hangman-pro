@@ -63,3 +63,35 @@ As versões PNG geradas no Gemini/Nano Banana ficam na pasta Downloads do manten
 ## Licença
 
 MIT © 2025 João Nunes
+
+## Cloudflare Workers (prepared; not deployed)
+
+A Cloudflare Workers entry point is available at `src/worker.js`. The
+`wrangler.toml` configures the Worker name as `hangman-pro`; no deployment
+is performed by the repository tests or this configuration alone.
+
+Before deploying, set the Discord application public key as a Worker secret
+(or non-secret Worker variable) named `PUBLIC_KEY` in the Cloudflare project.
+It must be the 32-byte hexadecimal public key from the Discord Developer Portal.
+The Worker verifies the raw request body and Discord Ed25519 signature before
+answering PING or other interactions. Do not put the public key or bot token in
+source control; never place `BOT_TOKEN` in client-visible or Worker code.
+
+Routes:
+
+- `GET /health` — returns a JSON health response.
+- `POST /interactions` — validates `X-Signature-Ed25519` and
+  `X-Signature-Timestamp`, answers PING with PONG, and preserves the current
+  Express handler's minimal button-guess/generic acknowledgement behavior.
+
+### Runtime and persistence limitation
+
+The existing `utils.js` initializes LowDB through `fs` and a JSON file at
+`db/db.json`. Cloudflare Workers do not provide a writable local filesystem,
+and the current HTTP interaction handler does not actually call LowDB or wire
+`GameManager` into Discord interactions. The Worker therefore intentionally
+runs independently of the Express/LowDB modules and does not claim durable game
+state. Multiplayer games, stats, and persistence need a Worker-compatible
+storage layer (for example, Durable Objects or D1) before those features can be
+considered available on Cloudflare. The Express server and its existing tests
+remain unchanged.

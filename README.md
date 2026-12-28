@@ -1,4 +1,4 @@
-# 🎯 Hangman Pro — Discord Bot
+# Hangman Pro — Discord Bot
 
 **Hangman Pro** é um jogo da forca interativo e multiplayer para Discord, com botões, dicas, placares e persistência de dados.  
 Desenvolvido em **Node.js + Express** com suporte a **interações do Discord via Webhook**.
@@ -19,7 +19,7 @@ Up: `docker-compose up -d`
 
 ---
 
-## 🧱 Requisitos
+## Requisitos
 
 - Node.js 18+  
 - Conta no Discord Developer Portal  
@@ -28,11 +28,11 @@ Up: `docker-compose up -d`
 
 ---
 
-## ⚙️ Instalação local
+## Instalação local
 
 ```bash
-git clone https://github.com/seu-usuario/hangman-pro.git
-cd hangman-pro
+git clone https://github.com/Joao0298/Hangman-pro.git
+cd Hangman-pro
 npm install
 cp .env.example .env
 ```
@@ -40,7 +40,7 @@ Preencha o `.env` com suas credenciais Discord (APP_ID, PUBLIC_KEY, BOT_TOKEN).
 
 ---
 
-## 🌐 Configurar Endpoint (com ngrok)
+## Configurar Endpoint (com ngrok)
 
 ```bash
 npm start
@@ -50,7 +50,7 @@ Use o link HTTPS do ngrok no campo **Interactions Endpoint URL** do Discord Deve
 
 ---
 
-## 🚀 Comandos principais
+## Comandos principais
 
 ```bash
 npm run register   # registra comandos no Discord
@@ -61,7 +61,7 @@ docker-compose up  # sobe com Docker
 
 ---
 
-## ☁️ Deploy (Render / DigitalOcean)
+## Deploy (Render / DigitalOcean)
 
 Configure variáveis de ambiente (APP_ID, PUBLIC_KEY, BOT_TOKEN, PORT=3000)  
 Start command: `npm start`  
@@ -69,6 +69,6 @@ Interaction URL: `https://<sua-url>/interactions`
 
 ---
 
-## 📜 Licença
+## Licença
 
 MIT © 2025 João Nunes

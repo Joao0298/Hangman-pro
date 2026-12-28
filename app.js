@@ -1,15 +1,15 @@
 const express = require('express');
-const bodyParser = require('body-parser');
+
 const { verifyKey } = require('discord-interactions');
 const { createGameComponents } = require('./component-helpers');
 const { GameManager } = require('./game-engine');
 const { DiscordRequest, setToArray, arrayToSet } = require('./utils');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000; app.disable('x-powered-by'); app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'hangman-pro' }));
 
 // Interactions route must use raw body for signature verification
-app.post('/interactions', express.raw({ type: '*/*' }), async (req, res) => {
+app.post('/interactions', express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
   const signature = req.get('X-Signature-Ed25519');
   const timestamp = req.get('X-Signature-Timestamp');
   const raw = req.body;

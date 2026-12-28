@@ -1,6 +1,6 @@
 {
   "name": "hangman-pro",
-  "version": "1.0.0",
+  "version": "1.0.0", "description": "Jogo da forca interativo e multiplayer para Discord, com botoes, dicas, placares e persistencia de dados.", "license": "MIT", "author": "Joao Nunes", "engines": { "node": ">=18" }, "keywords": ["discord-bot", "nodejs", "game"], "repository": { "type": "git", "url": "https://github.com/Joao0298/Hangman-pro.git" },
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
